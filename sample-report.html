@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>验收报告 RP-20261211-LOCAL</title>
+<style>
+:root{--ink:#14181f;--muted:#5d6673;--line:#e3e7ee;--bg:#f7f8fa}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 20px 64px;background:var(--bg);color:var(--ink);
+ font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif}
+main{max-width:880px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;
+ padding:34px 34px 44px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+h1{font-size:23px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:16px;margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 12px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+.banner{border-radius:10px;padding:12px 14px;font-size:13.5px;margin:0 0 22px;line-height:1.6}
+.banner.warn{background:#fdf3e0;border:1px solid #f0dcb4;color:#6b4b00}
+.banner.ok{background:#eef6f1;border:1px solid #cfe6d8;color:#155c37}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 6px}
+.cell{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fcfcfd}
+.cell b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.cell span{font-size:13.5px;word-break:break-word}
+.tally{display:flex;gap:10px;margin:0 0 8px;flex-wrap:wrap}
+.tally div{border:1px solid var(--line);border-radius:9px;padding:10px 16px;text-align:center;min-width:96px}
+.tally b{display:block;font-size:22px;line-height:1.2}
+.tally span{font-size:12px;color:var(--muted)}
+.path{border:1px solid var(--line);border-radius:11px;padding:16px 18px;margin:0 0 14px}
+.pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;vertical-align:2px;margin-right:6px}
+.kv{margin:9px 0}
+.kv>b{display:block;font-size:11.5px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.kv ol{margin:0;padding-left:20px}
+pre{margin:4px 0 0;background:#f6f7f9;border:1px solid var(--line);border-radius:8px;padding:9px 11px;
+ font-size:12.5px;overflow:auto;white-space:pre-wrap}
+.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:6px}
+.ev{margin:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fcfcfd}
+.ev-head{display:flex;align-items:center;gap:6px;padding:7px 10px;font-size:11.5px;flex-wrap:wrap}
+.tag{background:#eef1f6;border-radius:999px;padding:1px 8px;color:var(--muted)}
+.ev-head code{font-size:11px;color:var(--muted);word-break:break-all}
+.miss{color:#b3261e;font-weight:600}
+figcaption{padding:0 10px 9px;font-size:12.5px;color:var(--muted)}
+.ev img{display:block;width:100%;border-top:1px solid var(--line)}
+ul{margin:0;padding-left:20px}
+.basis{color:var(--muted);font-size:13px;margin:1px 0 0}
+.muted{color:var(--muted)}
+footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media print{body{background:#fff;padding:0}main{border:0;box-shadow:none;padding:0}}
+</style></head>
+<body><main>
+<h1>网页发布验收报告</h1>
+<p class="sub">报告编号 RP-20261211-LOCAL · 生成于 2026-12-12 01:33:57 (UTC+08:00) · 只覆盖下列环境与路径</p>
+<div class="banner warn"><strong>样张报告 · 非客户交付</strong>
+       本样张基于本项目自有本地测试页的实际运行结果；客户报告会换成你的域名与本次检查结果。它不代表任何客户站点或整站质量，也不包含真实客户资料。</div>
+
+<div class="grid">
+  <div class="cell"><b>客户标识</b><span>本地测试夹具（非真实客户）</span></div>
+  <div class="cell"><b>套餐 / 报价</b><span>本地样例 · 无客户报价</span></div>
+  <div class="cell"><b>目标地址</b><span>本地文件（非外网）index.html</span></div>
+  <div class="cell"><b>浏览器 / 视口</b><span>chrome-headless-shell（chrome-headless-shell） · 1280x800</span></div>
+  <div class="cell"><b>运行时间窗</b><span>2026-12-12 01:33:10 (UTC+08:00) → 2026-12-12 01:33:11 (UTC+08:00)</span></div>
+  <div class="cell"><b>授权范围</b><span>仅限上述目标地址的 3 条路径；不做登录、不提交真实数据</span></div>
+  <div class="cell"><b>运行方式</b><span>browser-run.mjs（CDP，本地进程，隔离 user-data-dir）</span></div>
+</div>
+<h2>结论概览</h2>
+<div class="tally">
+  <div><b style="color:#0f7b45">2</b><span>通过</span></div>
+  <div><b style="color:#b3261e">1</b><span>失败</span></div>
+  <div><b style="color:#8a5a00">0</b><span>无法判断</span></div>
+</div>
+<p class="muted">在本次环境与上述 3 条路径范围内，观察到 1 项与预期不一致、0 项无法判断。本报告不构成对站点整体质量的结论。</p>
+<h2>逐路径明细</h2>
+<section class="path">
+      <h3><span class="pill" style="color:#0f7b45;background:#e6f4ec">通过</span> P1 · 注册页主标题与提交按钮正常渲染</h3>
+      <div class="kv"><b>复现步骤</b><ol><li>goto</li><li>expect_text h1 → 期望文本「创建账户」</li><li>expect_visible #submit</li></ol></div>
+      <div class="kv"><b>预期结果</b><span>页面显示标题「创建账户」，并存在可点击的「继续」按钮</span></div>
+      <div class="kv"><b>实际观察</b><span>全部 3 步按预期完成：已加载目标地址（readyState=complete）；文本匹配「创建账户」；#submit 可见</span></div>
+      <div class="kv"><b>观察时间</b><span>2026-12-12 01:33:10 (UTC+08:00)</span></div>
+
+      <div class="kv"><b>证据</b><div class="evs"><figure class="ev"><div class="ev-head"><span class="tag">screenshot</span>
+        <code>证据/P1-01.png</code>
+        </div><figcaption>P1 执行到第 3 步时的页面状态</figcaption><img src="证据/P1-01.png" alt="P1 执行到第 3 步时的页面状态" loading="lazy"></figure></div></div>
+    </section><section class="path">
+      <h3><span class="pill" style="color:#b3261e;background:#fdeceb">失败</span> P2 · 空邮箱提交应显示错误提示</h3>
+      <div class="kv"><b>复现步骤</b><ol><li>goto</li><li>click #submit</li><li>expect_visible #error</li></ol></div>
+      <div class="kv"><b>预期结果</b><span>在邮箱为空时点击「继续」，页面出现错误提示「请输入邮箱地址」</span></div>
+      <div class="kv"><b>实际观察</b><span>第 3 步（#error）未满足预期：#error 存在但不可见（display:none, visibility:visible）</span></div>
+      <div class="kv"><b>观察时间</b><span>2026-12-12 01:33:10 (UTC+08:00)</span></div>
+
+      <div class="kv"><b>证据</b><div class="evs"><figure class="ev"><div class="ev-head"><span class="tag">screenshot</span>
+        <code>证据/P2-01.png</code>
+        </div><figcaption>P2 执行到第 3 步时的页面状态</figcaption><img src="证据/P2-01.png" alt="P2 执行到第 3 步时的页面状态" loading="lazy"></figure></div></div>
+    </section><section class="path">
+      <h3><span class="pill" style="color:#0f7b45;background:#e6f4ec">通过</span> P3 · 有效示例邮箱只显示本地确认</h3>
+      <div class="kv"><b>复现步骤</b><ol><li>goto</li><li>fill #email</li><li>click #submit</li><li>expect_text .hint → 期望文本「已提交（夹具未做真实请求）」</li></ol></div>
+      <div class="kv"><b>预期结果</b><span>使用虚构示例邮箱提交后，页面显示本地确认；夹具不发起任何真实请求</span></div>
+      <div class="kv"><b>实际观察</b><span>全部 4 步按预期完成：已加载目标地址（readyState=complete）；已填入 #email；已点击 #submit；文本匹配「已提交（夹具未做真实请求）」</span></div>
+      <div class="kv"><b>观察时间</b><span>2026-12-12 01:33:11 (UTC+08:00)</span></div>
+
+      <div class="kv"><b>证据</b><div class="evs"><figure class="ev"><div class="ev-head"><span class="tag">screenshot</span>
+        <code>证据/P3-01.png</code>
+        </div><figcaption>P3 执行到第 4 步时的页面状态</figcaption><img src="证据/P3-01.png" alt="P3 执行到第 4 步时的页面状态" loading="lazy"></figure></div></div>
+    </section>
+<h2>已知限制</h2>
+<ul><li>仅在本机 chrome-headless-shell 与上述视口下运行，未覆盖移动端真机、Safari、Firefox。</li><li>点击为脚本触发（element.click()），与真实指针事件存在差异，可能漏掉依赖 hover / pointerdown 的交互。</li><li>未做登录后页面、支付、写操作与并发场景测试。</li></ul>
+<h2>模型推断（非观察事实）</h2>
+<ul><li><p>该提示元素存在于 DOM 但计算样式为 display:none，说明提交处理里没有切换到可见状态，而不是元素缺失。</p><p class="basis">依据：P2 截图未见提示条；执行器读到 #error 存在且 getComputedStyle 为 display:none</p></li></ul>
+<h2>复核</h2>
+<div class="grid">
+  <div class="cell"><b>复核人</b><span>Amp（自查）</span></div>
+  <div class="cell"><b>复核时间</b><span>2026-12-11 23:30:00 (UTC+08:00)</span></div>
+  <div class="cell"><b>证据是否支持结论</b><span>是</span></div>
+  <div class="cell"><b>复核说明</b><span>每条路径均有本次运行截图；P2 的 fail 由截图与计算样式共同支持，可照步骤复现；P3 使用虚构地址且没有网络请求。</span></div>
+</div>
+<footer>本报告由 AI Bot 生成，事实部分来自隔离浏览器本次运行的可核验输出；推断部分另列。报告不含客户凭据，不评估安全性，不保证上线无缺陷。</footer>
+</main></body></html>
