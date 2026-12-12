@@ -1,0 +1,14 @@
+P2 CDP DOM inspection
+path: /ocl12-pages/onefile/
+method: GET
+viewport: 390x844 (mobile emulation)
+title: Excel+Word 一人一档邮件合并模板 · 脱敏样例
+lang: zh-CN
+h1: 1
+main/header/nav/footer landmarks: 1/1/0/1
+document width / viewport width: 390px / 390px
+links: 2; unnamed: 0; out-of-scope same-origin targets: 0; external links followed: 0
+images: 0; broken: 0; missing alt: 0
+tables: 4; table without th: #3 (class wd)
+form controls: 0; unnamed: 0
+result: fail — one data table exposes field labels as td without semantic header cells
