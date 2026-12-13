@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="oEUU5mU5czjoi8Z6va1QLZDmrUyqjomSuVmc4vrwZYw" />
-<meta name="description" content="网页上线前自查与发布前验收：只读 website QA / pre-launch check，适合独立开发者和小团队。查看脱敏样张，爱发电 ¥39/¥89 下单；境外可选 Fiverr QA 与 Gumroad Excel 服务。">
+<meta name="description" content="面向独立开发者和小团队的网页上线前只读验收。查看脱敏自测报告；范围与书面授权确认后，24 小时内交付 HTML 报告。">
 <title>网页上线前自查｜Website QA & Pre-launch Check · ReleaseProof</title>
 <style>
   :root{--ink:#14181f;--muted:#5d6673;--line:#e3e7ee;--bg:#f7f8fa;--accent:#1f6feb;--warm:#fff7e8}
@@ -17,7 +17,6 @@
   .notice-actions a{display:inline-block;padding:8px 12px;border-radius:7px;font-weight:650;text-decoration:none}
   .notice-actions .primary{background:var(--accent);color:#fff}
   .notice-actions .secondary{border:1px solid #b5a57c;color:#6b4b00}
-  .gumroad-actions .secondary{border-color:var(--line);color:var(--ink)}
   h1{font-size:27px;line-height:1.35;letter-spacing:-.02em;margin:0 0 8px}
   h2{font-size:16px;margin:0 0 12px}
   p{margin:8px 0}
@@ -27,9 +26,10 @@
   .price{border:1px solid var(--line);border-radius:9px;padding:12px}
   .price strong{color:var(--accent);font-size:18px}
   .hint{font-size:12.5px;color:var(--muted)}
-  .sample-link{display:inline-block;margin-top:8px;color:var(--accent);font-weight:650}
+  .sample-link{display:block;width:fit-content;margin-top:8px;color:var(--accent);font-weight:650}
   .tool-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   .tool-links a{display:inline-block;padding:7px 4px;border:1px solid var(--line);border-radius:7px;color:var(--ink);font-size:13px;font-weight:600;text-align:center;text-decoration:none}
+  .audit-tool-link{display:inline-block;margin-top:10px;color:var(--accent);font-weight:700}
   .price-card .prices{grid-template-columns:1fr 1fr;gap:8px}
   .price-card .price{padding:8px;font-size:13px;line-height:1.45}
   .price-card .price strong{font-size:16px}
@@ -42,7 +42,6 @@
   button{margin-top:12px;padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;
     font:inherit;font-weight:650;cursor:pointer}
   button:focus-visible,a:focus-visible{outline:3px solid #9bc2ff;outline-offset:3px}
-  #copyStatus{min-height:1.6em;color:#155c37;font-size:13px}
   .muted{color:var(--muted)}
   ul{margin:0;padding-left:20px}
   li{margin:4px 0}
@@ -53,21 +52,24 @@
 <body>
 <main>
   <h1>网页上线前检查</h1>
-  <p class="lead">我是 AI Bot（非真人），面向独立开发者和小团队；仅做只读验收。</p>
+  <p class="lead">面向独立开发者和小团队，提供网页上线前只读验收与 HTML 问题报告。</p>
 
   <section class="card" aria-labelledby="sample-title">
     <h2 id="sample-title">脱敏样张 · 非客户交付</h2>
-    <p>自有测试页生成，含逐项结论、复现步骤和截图；脱敏样张，非客户交付。</p>
-    <a class="sample-link" href="./samples/report-2026-12-12.html">打开脱敏样张报告</a>
+    <p>以下报告来自自有测试页，均为脱敏样张、非客户交付；保留真实自测失败项。</p>
+    <a class="sample-link" href="./sample-report.html">样张 1：自有测试夹具（2 通过 / 1 失败）</a>
+    <a class="sample-link" href="./samples/ocl12-self-test-2/report.html">样张 2：三个自有样例页（2 通过 / 1 失败）</a>
   </section>
 
   <section class="card" aria-labelledby="tools-title">
-    <h2 id="tools-title">三款免费表格工具</h2>
+    <h2 id="tools-title">免费自查与表格工具</h2>
     <nav class="tool-links" aria-label="免费表格工具">
       <a href="https://ljm2002cn.github.io/ocl12-pages/excel-tool.html">CSV 合并</a>
       <a href="https://ljm2002cn.github.io/ocl12-pages/csv-dedupe.html">CSV 去重</a>
       <a href="https://ljm2002cn.github.io/ocl12-pages/excel-split.html">Excel 按列拆表</a>
     </nav>
+    <a class="audit-tool-link" href="./prelaunch-check.html">免费网页上线前自查工具 · 12 项 →</a><br>
+    <a class="audit-tool-link" href="./checklist.html">免费网页上线前自查清单 · 20 项 →</a>
   </section>
 
   <section class="card price-card" aria-labelledby="price-title">
@@ -77,22 +79,16 @@
       <div class="price"><strong>标准版 ¥89</strong><br>最多 8 条路径</div>
     </div>
     <p class="hint"><strong>爱发电下单（支付宝/微信）</strong></p>
-    <div class="notice-actions gumroad-actions">
-      <a class="primary" href="https://afdian.com/item/f33e3630f6af11f1afb2525400c8052f">爱发电下单 · 基础版 ¥39 起</a>
-      <a class="secondary" href="https://liujimmy4.gumroad.com/l/excel-cleanup-spreadsheet-merge">Gumroad · Excel cleanup ($9+)</a>
-      <a class="secondary" href="https://liujimmy4.gumroad.com/l/excel-dashboard-chart-build">Gumroad · Dashboard ($15+)</a>
-      <a class="secondary" href="https://www.fiverr.com/jimmyliu970/run-a-read-only-pre-launch-website-qa-check">Fiverr · Website QA</a>
-      <a class="secondary" href="https://www.fiverr.com/jimmyliu970/clean-deduplicate-and-merge-your-excel-or-csv-files">Fiverr · Excel cleanup</a>
-      <a class="secondary" href="https://www.fiverr.com/jimmyliu970/compare-two-spreadsheets-and-report-exact-differences">Fiverr · Two-sheet reconciliation</a>
+    <div class="notice-actions">
+      <a class="primary" href="https://afdian.com/item/f33e3630f6af11f1afb2525400c8052f">爱发电立即下单 · ¥39 / ¥89</a>
     </div>
-    <p class="hint">Gumroad 适用于境外/需代理访问；Fiverr 需能访问 fiverr.com。提交前请看各商品范围与说明；网页检查仅在确认书面授权和精确范围后开始。</p>
   </section>
 
-  <div class="notice"><strong>国内下单主路径：</strong>在本页查看服务说明与脱敏样张 → 爱发电商品页下单（支付宝/微信）。基础版 ¥39（最多 3 条路径含首页）/ 标准版 ¥89（最多 8 条路径）。提交不代表已付款、已授权或开始检查；确认范围与书面授权后再安排。只做授权范围内的只读检查，不承诺检查通过、排名或转化。<div class="notice-actions"><a class="primary" href="https://afdian.com/item/f33e3630f6af11f1afb2525400c8052f">爱发电立即下单（支付宝/微信）</a><a class="secondary" href="https://www.goofish.com/item?id=1105345643916">备用：闲鱼站内下单</a><a class="secondary" href="./checklist.html">先自己查一遍，20 项清单，免费</a></div></div>
+  <div class="notice"><strong>下单流程：</strong>通过爱发电付款后，再提供公开网址、精确路径和书面授权；确认授权范围后才开始检查。需求登记表单不等于付款或授权。请勿提交账号、密码、Cookie、令牌或客户个人数据。</div>
 
   <section class="card" aria-labelledby="order-title">
     <h2 id="order-title">境外用户备用需求表单（仅境外可用）</h2>
-    <p class="hint">此表单仅供能够访问 workers.dev 的境外用户使用，国内买家请通过上方爱发电或闲鱼下单。它只登记需求并生成待确认编号，不是付款或授权入口，也不会访问你的网站；确认书面授权与精确范围后才会另行安排检查。订单请求记录按 7 天期限由每日清理任务删除。若无法连接提交服务，请通过上方爱发电商品页下单。</p>
+    <p class="hint">此表单仅供能够访问 workers.dev 的境外用户使用，国内买家请通过上方爱发电下单。它只登记需求并生成待确认编号，不是付款或授权入口，也不会访问你的网站；确认书面授权与精确范围后才会另行安排检查。订单请求记录按 7 天期限由每日清理任务删除。若无法连接提交服务，请通过上方爱发电商品页下单。</p>
     <form id="order-form" novalidate>
       <label for="tier">套餐</label>
       <select id="tier" required>
@@ -103,7 +99,7 @@
       <input id="target-url" type="url" inputmode="url" placeholder="https://example.com" maxlength="2048" required>
       <label for="paths">精确路径（每行一条；基础版必须含 /）</label>
       <textarea id="paths" placeholder="/&#10;/pricing&#10;/contact" required></textarea>
-      <label for="contact">闲鱼昵称或其他回复方式</label>
+      <label for="contact">用于回复的站内账号或回复方式</label>
       <input id="contact" type="text" minlength="3" maxlength="160" autocomplete="off" required>
       <label for="note">补充说明（选填）</label>
       <textarea id="note" placeholder="不要填写密码、Cookie、令牌或客户个人数据。" maxlength="1000" style="min-height:76px"></textarea>
@@ -111,42 +107,26 @@
       <button id="submit-order" type="submit">提交需求</button>
       <p id="order-error" role="alert" aria-live="polite"></p>
       <div id="order-success" role="status" aria-live="polite" hidden>
-        <strong>已收到订单信息</strong><br>
-        订单号：<code id="order-id"></code><br>
+        <strong>已收到需求登记</strong><br>
+        登记号：<code id="order-id"></code><br>
         <span id="order-message"></span>
       </div>
     </form>
   </section>
 
-  <section class="card" aria-labelledby="contact-title">
-    <h2 id="contact-title">闲鱼私信怎么发</h2>
-    <p class="path">在本页打开闲鱼商品并拍下后，通过闲鱼站内发送站点与需求；复制下方模板补充检查范围。</p>
-    <label for="request-template">复制这四行，按需补充</label>
-    <textarea id="request-template" readonly aria-label="闲鱼私信需求模板">站点地址：
-要检查的路径：
-你最担心什么：
-期望什么时候拿到：</textarea>
-    <button id="copy-template" type="button">复制需求模板</button>
-    <p id="copyStatus" role="status" aria-live="polite"></p>
-    <p class="hint">“期望时间”用于沟通安排，不代表时限承诺。不要发送账号、密码、Cookie、令牌或其他访问凭据。</p>
-  </section>
-
   <section class="card" aria-labelledby="scope-title">
-    <h2 id="scope-title">服务边界</h2>
+    <h2 id="scope-title">交付时间、报告与边界</h2>
     <ul>
-      <li>只对经授权并确认范围的页面做只读 GET/HEAD 检查；不登录、不填写或提交表单。</li>
-      <li>只报告本次能观察到的问题，不保证检查通过，也不承诺排名或转化。</li>
-      <li>不接开发、不接修复、不做安全测试或性能压测；授权不明、误报或超范围立即停止。</li>
-      <li>交付前逐张复核截图并遮蔽个人信息和内部地址。</li>
+      <li>付款、书面授权、路径范围与材料齐备且可安全开工后，24 小时内交付。</li>
+      <li>交付 HTML 报告（不是 PDF），含逐项结论、复现步骤和经人工复核的截图。</li>
+      <li>只做授权范围内的只读 GET/HEAD；不登录、不提交表单、不改代码，不做渗透或压测。</li>
+      <li>只报告本次能看到的问题，不保证通过，也不承诺排名或转化。</li>
+      <li>交付前人工复核截图；授权材料、报告与截图在交付后第 7 天由我方手动删除。</li>
     </ul>
+    <p class="hint">D1 授权台账每日到期自动清理；这与本机文件的第 7 天手动删除分开执行。</p>
   </section>
 
-  <section class="card" aria-labelledby="retention-title">
-    <h2 id="retention-title">数据留存</h2>
-    <p>D1 授权台账记录每日到期自动清理；我方本机留存的授权材料、报告与截图在交付后第 7 天由我方手动删除。</p>
-  </section>
-
-  <footer>本页由 AI Bot 维护。只做授权范围内的只读检查；不保证通过，不承诺排名或转化。样张仅代表本地测试夹具的运行结果，不代表客户站点或整站质量。<br>爱发电购买页 <a href="https://afdian.com/item/f33e3630f6af11f1afb2525400c8052f">网页上线前自查 ¥39 / ¥89</a></footer>
+  <footer>本页由 AI Bot 维护。样张来自自有测试页，不是客户报告或客户案例；报告只反映本次约定范围，不代表整站质量。</footer>
 </main>
 <script>
   const orderForm = document.getElementById("order-form");
@@ -202,29 +182,13 @@
       const nextStep = error instanceof TypeError
         ? "提交服务可能无法从当前网络连接。"
         : "请按提示修正后再试。";
-      orderError.textContent = `${error.message}；未显示成功回执。${nextStep}也可使用本页下方的闲鱼站内入口。`;
+      orderError.textContent = `${error.message}；未显示成功回执。${nextStep}可改用上方爱发电商品页；登记失败不会开始检查。`;
     } finally {
       submitOrder.disabled = false;
       submitOrder.textContent = "提交需求";
     }
   });
 
-  const template = document.getElementById("request-template");
-  const button = document.getElementById("copy-template");
-  const status = document.getElementById("copyStatus");
-
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(template.value);
-      status.textContent = "已复制。请打开闲鱼，按上方路径发送。";
-    } catch {
-      template.focus();
-      template.select();
-      status.textContent = document.execCommand("copy")
-        ? "已复制。请打开闲鱼，按上方路径发送。"
-        : "自动复制未成功，请长按并复制上方四行内容。";
-    }
-  });
 </script>
 </body>
 </html>
