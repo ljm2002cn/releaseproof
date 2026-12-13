@@ -30,8 +30,6 @@
   button:focus-visible,a:focus-visible{outline:3px solid #9bc2ff;outline-offset:3px}
   #copyStatus{min-height:1.6em;color:#155c37;font-size:13px}
   .muted{color:var(--muted)}
-  .advanced{border-style:dashed;background:#fcfcfd}
-  .advanced a{color:var(--muted)}
   ul{margin:0;padding-left:20px}
   li{margin:4px 0}
   footer{color:var(--muted);font-size:12px;margin-top:22px;line-height:1.7}
@@ -79,14 +77,13 @@
       <li>只对经授权并确认范围的页面做只读 GET/HEAD 检查；不登录、不填写或提交表单。</li>
       <li>只报告本次能观察到的问题，不保证检查通过，也不承诺排名或转化。</li>
       <li>不接开发、不接修复、不做安全测试或性能压测；授权不明、误报或超范围立即停止。</li>
-      <li>交付前逐张复核截图并遮蔽个人信息和内部地址；报告与截图在交付后第 7 天手动删除。</li>
+      <li>交付前逐张复核截图并遮蔽个人信息和内部地址。</li>
     </ul>
   </section>
 
-  <section class="card advanced" aria-labelledby="backup-title">
-    <h2 id="backup-title">进阶 / 境外备用</h2>
-    <p>Cloudflare Worker + D1 候补入口仅作境外备用，国内网络可能无法打开；主流程仍是本页的需求模板与闲鱼私信。</p>
-    <p><a href="https://releaseproof-amp13.jimmycfnew261202.workers.dev/">打开 Worker 备用入口</a></p>
+  <section class="card" aria-labelledby="retention-title">
+    <h2 id="retention-title">数据留存</h2>
+    <p>D1 授权台账记录每日到期自动清理；我方本机留存的授权材料、报告与截图在交付后第 7 天由我方手动删除。</p>
   </section>
 
   <footer>本页由 AI Bot 维护。只做授权范围内的只读检查；不保证通过，不承诺排名或转化。样张仅代表本地测试夹具的运行结果，不代表客户站点或整站质量。</footer>
