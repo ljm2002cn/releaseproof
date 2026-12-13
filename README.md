@@ -1,3 +1,5 @@
+# 本店在爱发电接单（支付宝/微信）：https://afdian.com/a/excel-cleanup ｜ 网页上线前自查 ¥39/¥89 ｜ Excel 清洗合并 ¥9/¥28/¥48
+
 # ReleaseProof 主站
 
 GitHub Pages 静态主站：<https://ljm2002cn.github.io/releaseproof/>。
