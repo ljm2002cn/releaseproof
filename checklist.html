@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="免费网页上线前自查清单，包含 20 项发布前检查方法。">
+<title>网页上线前自查清单 · ReleaseProof</title>
+<style>
+  :root{--ink:#182230;--muted:#5c6978;--line:#dfe6ee;--paper:#fff;--bg:#f3f6f9;--blue:#1769d2;--blue-soft:#eaf3ff;--mint:#087e75}
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 18px 56px;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+  main{max-width:900px;margin:0 auto}
+  .hero{padding:26px 28px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px #1a36500d}
+  .free{display:inline-block;padding:4px 10px;border-radius:999px;background:#e8f7f3;color:var(--mint);font-size:13px;font-weight:700;letter-spacing:.04em}
+  h1{margin:14px 0 8px;font-size:clamp(28px,5vw,42px);line-height:1.22;letter-spacing:-.035em}
+  .intro{max-width:650px;margin:0;color:var(--muted)}
+  .count{margin:24px 2px 12px;color:var(--muted);font-size:14px}
+  ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:check}
+  li{counter-increment:check;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+  li::before{content:counter(check,decimal-leading-zero);display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:750}
+  li p{margin:2px 0 0;font-size:14px;line-height:1.55}
+  li strong{color:var(--ink)}
+  .cta{margin-top:26px;padding:22px 24px;background:#13273e;color:#f6f9fc;border-radius:16px}
+  .cta h2{margin:0 0 8px;font-size:19px}
+  .cta p{margin:7px 0;color:#c6d2df;font-size:14px}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+  .links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid #52677f;border-radius:9px;color:#f6f9fc;text-decoration:none;font-weight:650}
+  .links .sample{border-color:#d8e5f5;background:#f6f9fc;color:#18324d}
+  .links .service{border-color:#3682e4;background:#1c6fd3;color:#fff}
+  a:focus-visible{outline:3px solid #8dc0ff;outline-offset:3px}
+  @media(max-width:640px){body{padding:16px 12px 38px}.hero{padding:22px 19px;border-radius:14px}ol{grid-template-columns:1fr}li{padding:13px}.cta{padding:20px 18px}.links{display:grid}.links a{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <span class="free">免费自查</span>
+    <h1>网页上线前自查清单</h1>
+    <p class="intro">这份清单免费浏览，不用注册，也不用提交网址；按顺序检查自己的公开网页，发现问题先记录页面和复现步骤。</p>
+  </header>
+
+  <p class="count">发布前逐项过一遍 · 共 20 项</p>
+  <ol aria-label="网页上线前 20 项自查清单">
+    <li><p><strong>HTTPS 与证书。</strong>在地址栏确认网址以 HTTPS 开头，打开后没有证书警告。</p></li>
+    <li><p><strong>页面能正常打开。</strong>刷新页面并等待加载完成，确认没有空白、错位或浏览器错误提示。</p></li>
+    <li><p><strong>页面标题清楚。</strong>查看浏览器标签标题，确认它能说明品牌或当前页面内容。</p></li>
+    <li><p><strong>首屏说明明确。</strong>只看首屏，确认新访客能看懂页面用途和主要受众。</p></li>
+    <li><p><strong>主要操作明确。</strong>检查主按钮文案是否说清点击后会发生什么。</p></li>
+    <li><p><strong>导航链接有效。</strong>逐个点击页面导航，确认每个入口到达预期页面或章节。</p></li>
+    <li><p><strong>品牌入口可返回。</strong>点击品牌标志或首页入口，确认能回到正确的主页。</p></li>
+    <li><p><strong>关键页面可直达。</strong>复制关键子页面地址到新标签打开，确认刷新后没有 404 或路由错误。</p></li>
+    <li><p><strong>手机宽度适配。</strong>把视口调到约 375 像素宽，检查文字、图片和按钮没有横向溢出或被遮挡。</p></li>
+    <li><p><strong>窄屏文字易读。</strong>在手机视口逐段浏览，确认正文大小、行距和段落间距看起来舒服。</p></li>
+    <li><p><strong>放大后仍可用。</strong>把浏览器缩放到 200%，确认内容没有重叠且主要操作仍能完成。</p></li>
+    <li><p><strong>键盘焦点顺序合理。</strong>按 Tab 和 Shift+Tab 浏览页面，确认焦点依次落在可操作控件上。</p></li>
+    <li><p><strong>键盘操作可用。</strong>用 Enter 或空格触发链接和按钮，确认不依赖鼠标才能操作。</p></li>
+    <li><p><strong>焦点状态可见。</strong>用键盘移动焦点时，确认当前链接或按钮有清楚的视觉提示。</p></li>
+    <li><p><strong>图片有说明。</strong>检查图片是否加载，并确认有意义的图片提供了简短替代文字。</p></li>
+    <li><p><strong>表单有字段标签。</strong>逐个检查输入框，确认字段用途和必填状态都能看明白。</p></li>
+    <li><p><strong>错误提示能指导修正。</strong>在预览或测试环境用空值、错误格式检查校验，确认提示指出需要修改的字段。</p></li>
+    <li><p><strong>测试不会造成真实提交。</strong>只在测试环境用虚构信息，确认结果不会创建真实订单或触发外部通知。</p></li>
+    <li><p><strong>只收集必要信息。</strong>查看表单字段和隐私说明，确认没有索取密码、Cookie 或无关个人资料。</p></li>
+    <li><p><strong>关键资源加载正常。</strong>重新加载页面并查看浏览器网络面板，确认主要图片、样式和脚本没有请求失败。</p></li>
+  </ol>
+
+  <section class="cta" aria-labelledby="next-title">
+    <h2 id="next-title">想继续查看，或请人协助？</h2>
+    <p>可以先看自有测试页生成的脱敏样张；需要人工按你授权的范围检查时，可查看网页上线前自查服务。</p>
+    <nav class="links" aria-label="继续操作">
+      <a class="sample" href="./sample-report.html">看脱敏样张 →</a>
+      <a class="service" href="https://afdian.com/item/f33e3630f6af11f1afb2525400c8052f">让人帮你跑一遍 ¥39 起</a>
+    </nav>
+  </section>
+</main>
+</body>
+</html>
