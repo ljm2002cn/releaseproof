@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="免费网页上线前 10 项自查清单，手机上也能快速读完。">
+<title>网页上线前免费自查清单 · ReleaseProof</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:18px 14px 24px;background:#f4f7fa;color:#182230;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+  main{max-width:760px;margin:0 auto}
+  header{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid #dfe6ee;border-radius:14px}
+  .badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#e8f7f3;color:#087e75;font-size:12px;font-weight:700}
+  h1{margin:9px 0 4px;font-size:clamp(23px,6vw,30px);line-height:1.2;letter-spacing:-.02em}
+  header p{margin:0;color:#5c6978;font-size:13px}
+  ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;counter-reset:item}
+  li{counter-increment:item;display:grid;grid-template-columns:27px 1fr;align-items:start;gap:8px;min-height:48px;padding:9px 10px;background:#fff;border:1px solid #dfe6ee;border-radius:10px}
+  li::before{content:counter(item,decimal-leading-zero);display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#eaf3ff;color:#1769d2;font-size:11px;font-weight:750}
+  li p{margin:2px 0 0;font-size:13px}
+  li strong{color:#15263a}
+  footer{margin:12px 2px 0;color:#586779;font-size:12px}
+  @media(max-width:560px){body{padding:12px 10px 18px}header{padding:14px 15px;margin-bottom:10px}ol{grid-template-columns:1fr;gap:6px}li{min-height:43px;padding:7px 9px}li p{font-size:12.5px}footer{margin-top:9px}}
+  a:focus-visible{outline:3px solid #1769d2;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="badge">免费 · 10 项</span>
+    <h1>网页上线前自查清单</h1>
+    <p>适合独立开发者和小团队；不用注册，也不用提交网址。</p>
+  </header>
+  <ol aria-label="网页上线前 10 项自查清单">
+    <li><p><strong>首屏信息。</strong>首次打开，能看懂“做什么、给谁、下一步”。</p></li>
+    <li><p><strong>主要按钮。</strong>点击后到达文案承诺的页面或动作。</p></li>
+    <li><p><strong>页面加载。</strong>刷新关键页，无白屏、404 或证书警告。</p></li>
+    <li><p><strong>手机适配。</strong>用 375px 宽视口检查，无横向滚动或内容裁切。</p></li>
+    <li><p><strong>导航链接。</strong>逐个点击菜单和页内链接，确认目标正确。</p></li>
+    <li><p><strong>图片资源。</strong>确认图片正常显示，重要图片有替代说明。</p></li>
+    <li><p><strong>表单字段。</strong>确认每个输入框都有清楚的用途和必填提示。</p></li>
+    <li><p><strong>错误反馈。</strong>在测试环境用假数据检查错误提示能否指导修正。</p></li>
+    <li><p><strong>键盘操作。</strong>按 Tab 移动焦点，再用 Enter 操作链接或按钮。</p></li>
+    <li><p><strong>隐私收尾。</strong>确认只收必要信息；测试时不提交真实订单或个人资料。</p></li>
+  </ol>
+  <footer>只检查你有权管理的页面；请勿输入密码、访问令牌或真实客户数据。</footer>
+</main>
+</body>
+</html>
