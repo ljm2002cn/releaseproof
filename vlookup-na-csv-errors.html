@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fix VLOOKUP #N/A, #VALUE! and #REF! in Excel and CSV data. See six real causes, sample rows, exact formulas, and a free private checklist.">
+<link rel="canonical" href="https://ljm2002cn.github.io/releaseproof/vlookup-na-csv-errors.html">
+<title>VLOOKUP #N/A, #VALUE! and #REF! in Excel/CSV — 6 real causes and the exact fix</title>
+<style>
+  :root{--ink:#182230;--muted:#5c6978;--line:#dfe6ee;--paper:#fff;--bg:#f3f6f9;--blue:#1769d2;--green:#087e75}
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px 16px 48px;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  main{max-width:860px;margin:0 auto}
+  .hero,.card,.issue{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px #1a36500a}
+  .hero{padding:25px;margin-bottom:14px}
+  .eyebrow{color:var(--green);font-size:13px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+  h1{margin:8px 0 10px;font-size:clamp(29px,6vw,42px);line-height:1.16;letter-spacing:-.03em}
+  h2{margin:0 0 10px;font-size:22px;line-height:1.3}
+  h3{margin:0 0 5px;font-size:14px;letter-spacing:.02em}
+  p{margin:8px 0}
+  .lead,.muted{color:var(--muted)}
+  .lead{max-width:740px;margin:0;font-size:18px}
+  .card{padding:21px 23px;margin:14px 0}
+  .issue{padding:20px 22px;margin:14px 0}
+  .details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .detail{padding:12px;border:1px solid var(--line);border-radius:9px;background:#fbfcfe}
+  .fix{border-left:4px solid var(--green);padding:9px 12px;background:#f0faf6;border-radius:0 8px 8px 0}
+  pre{overflow:auto;margin:9px 0 0;padding:13px;border:1px solid #dce3ec;border-radius:9px;background:#f7f9fc;color:#1c2838;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:2}
+  .privacy{padding:12px 14px;border-left:4px solid var(--green);border-radius:0 8px 8px 0;background:#f0faf6}
+  fieldset{min-width:0;margin:0;padding:0;border:0}
+  legend{margin-bottom:12px;font-weight:750}
+  .checks{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+  .check{display:grid;grid-template-columns:25px minmax(0,1fr);gap:10px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fbfcfe}
+  .check input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--blue)}
+  .check label{cursor:pointer}
+  input:focus-visible,a:focus-visible{outline:3px solid #8dc0ff;outline-offset:3px}
+  .summary{margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:9px;background:#f7f9fc}
+  #count{color:var(--blue);font-weight:750}
+  #missing{margin:5px 0 0;padding-left:20px}
+  .cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:10px;padding:10px 16px;border-radius:8px;background:var(--blue);color:#fff;font-weight:750;text-decoration:none}
+  footer{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;color:var(--muted);font-size:13px}
+  footer a{color:var(--blue);font-weight:700}
+  @media(max-width:640px){body{padding:14px 11px 32px}.hero,.card,.issue{padding:17px;border-radius:12px}.lead{font-size:16px}.details{grid-template-columns:1fr}footer{flex-direction:column;gap:4px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">Excel &amp; CSV troubleshooting · Free guide</div>
+    <h1>VLOOKUP #N/A, #VALUE! and #REF! in Excel/CSV — 6 real causes and the exact fix</h1>
+    <p class="lead">When a lookup breaks, start with the value Excel is searching for, the first column in the lookup range, and the return-column number. These six small examples show what failed and the exact repair.</p>
+  </header>
+
+  <article class="issue">
+    <h2>1. #N/A: an extra space makes two keys look different</h2>
+    <div class="details">
+      <div class="detail"><h3>Symptom</h3><p>The key looks like <code>ORD-104</code>, but an exact-match VLOOKUP returns <code>#N/A</code>.</p></div>
+      <div class="detail"><h3>Real cause</h3><p>The lookup cell has a trailing space. <code>"ORD-104 "</code> is not the same text as <code>"ORD-104"</code>.</p></div>
+    </div>
+    <p class="fix"><strong>One-step fix:</strong> trim the lookup value in the formula. If the source key column is also dirty, clean that column before matching.</p>
+    <h3>Copyable example</h3>
+    <pre><code>Code        Status
+ORD-104     Shipped
+ORD-105     Pending
+
+D2 = "ORD-104 "   (one trailing space)
+=VLOOKUP(D2,$A$2:$B$3,2,FALSE)        -> #N/A
+=VLOOKUP(TRIM(D2),$A$2:$B$3,2,FALSE) -> Shipped</code></pre>
+  </article>
+
+  <article class="issue">
+    <h2>2. #N/A: VLOOKUP is searching the wrong first column</h2>
+    <div class="details">
+      <div class="detail"><h3>Symptom</h3><p>The SKU exists in the table, but searching for it returns <code>#N/A</code>.</p></div>
+      <div class="detail"><h3>Real cause</h3><p>VLOOKUP only searches the leftmost column of <code>table_array</code>. Here the formula starts at Item, while the key is in SKU.</p></div>
+    </div>
+    <p class="fix"><strong>One-step fix:</strong> start the lookup range with the SKU column and return the column to its right.</p>
+    <h3>Copyable example</h3>
+    <pre><code>Current columns: A = Item | B = SKU | C = Price
+Bolt             | BX-01  | 0.50
+Nut              | NX-02  | 0.20
+
+E2 = BX-01
+=VLOOKUP(E2,$A$2:$C$3,2,FALSE) -> #N/A (searches Item)
+Reorder as: A = SKU | B = Item
+=VLOOKUP(E2,$A$2:$B$3,2,FALSE) -> Bolt</code></pre>
+  </article>
+
+  <article class="issue">
+    <h2>3. #N/A or a wrong row: the formula uses approximate match</h2>
+    <div class="details">
+      <div class="detail"><h3>Symptom</h3><p>A key below the smallest numeric key returns <code>#N/A</code>, or a nearby key returns the wrong record.</p></div>
+      <div class="detail"><h3>Real cause</h3><p>The fourth VLOOKUP argument is missing. Excel defaults to approximate matching, which expects a sorted first column and may return a neighboring value.</p></div>
+    </div>
+    <p class="fix"><strong>One-step fix:</strong> pass <code>FALSE</code> (or <code>0</code>) as the fourth argument for an exact lookup.</p>
+    <h3>Copyable example</h3>
+    <pre><code>Code    Plan
+100     Basic
+200     Pro
+
+D2 = 90
+=VLOOKUP(D2,$A$2:$B$3,2)       -> #N/A (below the first key)
+=VLOOKUP(D2,$A$2:$B$3,2,FALSE) -> #N/A only when 90 is truly absent</code></pre>
+  </article>
+
+  <article class="issue">
+    <h2>4. #N/A after CSV import: leading zeros disappeared</h2>
+    <div class="details">
+      <div class="detail"><h3>Symptom</h3><p>The CSV contains an ID such as <code>00127</code>, but the imported lookup cannot find that ID.</p></div>
+      <div class="detail"><h3>Real cause</h3><p>Excel inferred the ID as a number and changed <code>00127</code> to <code>127</code>. The original identifier has lost meaningful characters.</p></div>
+    </div>
+    <p class="fix"><strong>One-step fix:</strong> import the ID column as Text with Data → From Text/CSV before Excel converts it.</p>
+    <h3>Copyable example</h3>
+    <pre><code>Raw CSV:
+SKU,Amount
+00127,9.50
+
+Risky import result: 127     (zero was dropped)
+Keep the SKU column as Text: 00127
+=VLOOKUP("00127",$A$2:$B$3,2,FALSE)</code></pre>
+  </article>
+
+  <article class="issue">
+    <h2>5. #VALUE!: the return-column number is zero</h2>
+    <div class="details">
+      <div class="detail"><h3>Symptom</h3><p>The formula is syntactically valid but returns <code>#VALUE!</code>.</p></div>
+      <div class="detail"><h3>Real cause</h3><p><code>col_index_num</code> is less than 1. VLOOKUP cannot return column zero from the table.</p></div>
+    </div>
+    <p class="fix"><strong>One-step fix:</strong> use the position of the return column inside the selected range; for the second column, use <code>2</code>.</p>
+    <h3>Copyable example</h3>
+    <pre><code>Code    Status
+Q-1     Open
+Q-2     Closed
+
+D2 = "Q-1"
+=VLOOKUP(D2,$A$2:$B$3,0,FALSE) -> #VALUE!
+=VLOOKUP(D2,$A$2:$B$3,2,FALSE) -> Open</code></pre>
+  </article>
+
+  <article class="issue">
+    <h2>6. #REF!: the return-column number is wider than the range</h2>
+    <div class="details">
+      <div class="detail"><h3>Symptom</h3><p>The lookup key is found, but the formula returns <code>#REF!</code>.</p></div>
+      <div class="detail"><h3>Real cause</h3><p>The selected range has two columns, but <code>col_index_num</code> asks for column 3. That return column is outside the range.</p></div>
+    </div>
+    <p class="fix"><strong>One-step fix:</strong> set the index to the actual return column within the range, or expand the range to include the intended column.</p>
+    <h3>Copyable example</h3>
+    <pre><code>Code    Status
+Q-1     Open
+Q-2     Closed
+
+=VLOOKUP("Q-1",$A$2:$B$3,3,FALSE) -> #REF! (range has only 2 columns)
+=VLOOKUP("Q-1",$A$2:$B$3,2,FALSE) -> Open</code></pre>
+  </article>
+
+  <section class="card" aria-labelledby="self-check-title">
+    <div class="eyebrow">Free · Local only · 8 checks</div>
+    <h2 id="self-check-title">VLOOKUP error self-check</h2>
+    <p class="privacy"><strong>This checklist does not collect spreadsheet contents, URLs, or account details.</strong> It does not upload files, sign in, or contact a website. Your checkmarks and summary stay in this page until you reload.</p>
+    <fieldset>
+      <legend>Mark each item you verified</legend>
+      <ol id="checks" class="checks">
+        <li class="check"><input id="check-1" type="checkbox" value="Lookup text has no unwanted spaces"><label for="check-1">Lookup text has no unwanted spaces</label></li>
+        <li class="check"><input id="check-2" type="checkbox" value="IDs keep the same text or number format"><label for="check-2">IDs keep the same text or number format, including leading zeros</label></li>
+        <li class="check"><input id="check-3" type="checkbox" value="The lookup key is in the range's first column"><label for="check-3">The lookup key is in the range's first column</label></li>
+        <li class="check"><input id="check-4" type="checkbox" value="Exact matching is explicit"><label for="check-4">The formula uses <code>FALSE</code> or <code>0</code> for exact matching</label></li>
+        <li class="check"><input id="check-5" type="checkbox" value="The return-column index is a positive integer"><label for="check-5">The return-column index is a positive integer</label></li>
+        <li class="check"><input id="check-6" type="checkbox" value="The return-column index fits the selected range"><label for="check-6">The return-column index fits inside the selected range</label></li>
+        <li class="check"><input id="check-7" type="checkbox" value="The table range stays fixed when copied"><label for="check-7">The table range uses <code>$</code> references if the formula is copied down</label></li>
+        <li class="check"><input id="check-8" type="checkbox" value="A known match and a missing key were tested"><label for="check-8">A known match and a genuinely missing key were both tested</label></li>
+      </ol>
+    </fieldset>
+    <div class="summary" aria-live="polite">
+      <strong id="count">0 of 8 checked</strong>
+      <p id="summary-text">Your local report will show which checks you marked and which remain unchecked.</p>
+      <ul id="missing"></ul>
+    </div>
+    <p class="muted">This is a manual self-check. It does not inspect a workbook or replace a complete data review.</p>
+    <a class="cta" href="https://liujimmy4.gumroad.com/l/google-sheets-auto-report?currency=USD">Get the $19 spreadsheet report</a>
+  </section>
+
+  <footer>
+    <span>ReleaseProof · Free Excel/CSV troubleshooting</span>
+    <a href="./">ReleaseProof home</a>
+  </footer>
+</main>
+<script>
+(() => {
+  const checks = [...document.querySelectorAll("#checks input[type=checkbox]")];
+  const count = document.getElementById("count");
+  const summary = document.getElementById("summary-text");
+  const missing = document.getElementById("missing");
+
+  function updateSummary() {
+    const unchecked = checks.filter((check) => !check.checked);
+    count.textContent = `${checks.length - unchecked.length} of ${checks.length} checked`;
+    summary.textContent = unchecked.length
+      ? `${unchecked.length} check${unchecked.length === 1 ? "" : "s"} still need attention.`
+      : "All eight checks are marked complete. Keep the formula and source data together when you share the result.";
+    missing.replaceChildren(...unchecked.map((check) => {
+      const item = document.createElement("li");
+      item.textContent = check.value;
+      return item;
+    }));
+  }
+
+  document.getElementById("checks").addEventListener("change", updateSummary);
+  updateSummary();
+})();
+</script>
+</body>
+</html>
