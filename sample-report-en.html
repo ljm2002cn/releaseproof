@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Redacted self-test sample RP-20261212-LOCAL-REVIEWED: two passes, one failure, and the exact scope, evidence, and limitations.">
+<link rel="canonical" href="https://ljm2002cn.github.io/releaseproof/sample-report-en.html">
+<title>Website Acceptance Report RP-20261212-LOCAL-REVIEWED | ReleaseProof</title>
+<style>
+  :root{--ink:#182230;--muted:#5c6978;--line:#dfe6ee;--paper:#fff;--bg:#f3f6f9;--blue:#1769d2;--green:#087e75;--green-bg:#e8f6f0;--red:#a62d3c;--red-bg:#fff0f1;--amber:#684900;--amber-bg:#fff8e8}
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px 16px 48px;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  main{max-width:900px;margin:0 auto}
+  .hero,.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px #1a36500a}
+  .hero{padding:24px;margin-bottom:14px}
+  .card{padding:20px 22px;margin:14px 0}
+  .eyebrow{color:var(--green);font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+  h1{margin:8px 0;font-size:clamp(27px,5vw,38px);line-height:1.2;letter-spacing:-.03em}
+  h2{margin:0 0 12px;font-size:20px;line-height:1.3}
+  h3{margin:0;font-size:16px;line-height:1.4}
+  p{margin:8px 0}
+  .muted,.lead{color:var(--muted)}
+  .lead{font-size:17px;margin:0}
+  .report-id{font-weight:700;overflow-wrap:anywhere}
+  .notice{margin-top:15px;padding:13px 15px;border:1px solid #f0dcb4;border-radius:10px;background:var(--amber-bg);color:var(--amber)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .cell{padding:11px 12px;border:1px solid var(--line);border-radius:9px;min-width:0}
+  .cell b{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
+  .summary{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .count{padding:9px 13px;border-radius:9px;font-weight:750}
+  .pass{background:var(--green-bg);color:#126342}
+  .fail{background:var(--red-bg);color:var(--red)}
+  .unknown{background:#eef1f5;color:#485363}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:470px}
+  th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--muted)}
+  code{overflow-wrap:anywhere;background:#f1f4f8;border-radius:4px;padding:1px 4px}
+  .finding{border-top:1px solid var(--line);padding:18px 0 4px}
+  .finding:first-of-type{border-top:0;padding-top:0}
+  .finding-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+  .status{padding:3px 8px;border-radius:999px;font-size:12px;font-weight:750}
+  .status.pass{background:var(--green-bg)}
+  .status.fail{background:var(--red-bg)}
+  .kv{margin:9px 0}
+  .kv b{display:block;font-size:13px;margin-bottom:2px}
+  ol,ul{padding-left:21px;margin:5px 0}
+  li{margin:4px 0}
+  figure{margin:12px 0 4px}
+  figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+  figcaption{margin:5px 0;color:var(--muted);font-size:13px}
+  .inference{border-left:4px solid #d5a12e;padding-left:14px}
+  footer{padding:8px 2px;color:var(--muted);font-size:13px}
+  a{color:var(--blue)}
+  a:focus-visible{outline:3px solid #8dc0ff;outline-offset:3px}
+  @media(max-width:620px){body{padding:12px 9px 32px}.hero,.card{padding:17px 15px;border-radius:12px}.grid{grid-template-columns:1fr}.lead{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">Redacted sample report · Not a customer deliverable</div>
+    <h1>Website Acceptance Report</h1>
+    <p class="report-id">Report ID: RP-20261212-LOCAL-REVIEWED</p>
+    <p class="lead">Generated 2026-12-12 11:34:00 (UTC+08:00). This report covers only the environment and paths listed below.</p>
+    <div class="notice"><strong>Self-test only · not a customer case.</strong> This sample was run against this project’s own local test fixture. All content is fictional; it contains no customer data. The form interactions in P2 and P3 happened only in the local fixture and are not part of the customer service scope. The service observes only the written-authorized scope and does not fill in or submit customer forms. A customer report would use the authorized site and results from that specific run.</div>
+  </header>
+
+  <section class="card" aria-labelledby="scope-title">
+    <h2 id="scope-title">Test scope</h2>
+    <div class="grid">
+      <div class="cell"><b>Site / customer</b>Local test fixture · not a real customer</div>
+      <div class="cell"><b>Package / price</b>Local sample · no customer quote</div>
+      <div class="cell"><b>Target</b>Local file <code>index.html</code> · not an external website</div>
+      <div class="cell"><b>Browser / viewport</b><code>chrome-headless-shell</code> · 1280×800</div>
+      <div class="cell"><b>Run window</b>2026-12-12 11:32:52–11:32:53 (UTC+08:00)</div>
+      <div class="cell"><b>Authorized scope</b>Three paths in the local fixture only; no login or real data submission</div>
+      <div class="cell"><b>Execution</b><code>browser-run.mjs</code> via CDP, local process, isolated <code>user-data-dir</code></div>
+      <div class="cell"><b>Review</b>Amp (self-review) · 2026-12-12 11:33:45 (UTC+08:00)</div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="summary-title">
+    <h2 id="summary-title">Summary</h2>
+    <div class="summary" aria-label="2 passed, 1 failed, 0 undetermined">
+      <span class="count pass">2 Pass</span>
+      <span class="count fail">1 Fail</span>
+      <span class="count unknown">0 Undetermined</span>
+    </div>
+    <p>Within this environment and the three paths listed here, one result differed from expectation and none were undetermined. This is not a conclusion about the overall quality of a website.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Check</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>P1</td><td>Signup page heading and submit button render</td><td><span class="status pass">Pass</span></td></tr>
+          <tr><td>P2</td><td>Submitting an empty email shows an error prompt</td><td><span class="status fail">Fail</span></td></tr>
+          <tr><td>P3</td><td>A valid example email shows only a local confirmation</td><td><span class="status pass">Pass</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="details-title">
+    <h2 id="details-title">Path-by-path findings</h2>
+    <article class="finding">
+      <div class="finding-head"><span class="status pass">Pass</span><h3>P1 · Signup heading and submit button render</h3></div>
+      <div class="kv"><b>Steps</b><ol><li>Open the local fixture.</li><li>Check that <code>h1</code> matches “创建账户” (“Create account”).</li><li>Check that <code>#submit</code> is visible.</li></ol></div>
+      <div class="kv"><b>Expected</b>The page shows the “创建账户” (“Create account”) heading and a visible “继续” (“Continue”) button.</div>
+      <div class="kv"><b>Observed</b>All three steps passed: the target loaded (<code>readyState=complete</code>), the heading matched, and <code>#submit</code> was visible.</div>
+      <div class="kv"><b>Observed at</b>2026-12-12 11:32:52 (UTC+08:00)</div>
+      <figure><img src="./evidence/rp-20261212-local-reviewed/P1-01.png" alt="Reviewed screenshot of P1 in the local test fixture"><figcaption>P1 screenshot · reviewed; local test fixture only.</figcaption></figure>
+    </article>
+
+    <article class="finding">
+      <div class="finding-head"><span class="status fail">Fail</span><h3>P2 · Empty-email submission should show an error prompt</h3></div>
+      <div class="kv"><b>Steps</b><ol><li>Open the local fixture.</li><li>Click <code>#submit</code> with the email field empty.</li><li>Check that <code>#error</code> is visible.</li></ol></div>
+      <div class="kv"><b>Expected</b>After clicking “继续” (“Continue”) with no email, the page displays “请输入邮箱地址” (“Please enter an email address”).</div>
+      <div class="kv"><b>Observed</b>The third step did not meet expectation: <code>#error</code> exists but is hidden (<code>display:none</code>, <code>visibility:visible</code>).</div>
+      <div class="kv"><b>Observed at</b>2026-12-12 11:32:53 (UTC+08:00)</div>
+      <figure><img src="./evidence/rp-20261212-local-reviewed/P2-01.png" alt="Reviewed screenshot of P2 in the local test fixture"><figcaption>P2 screenshot · reviewed; it shows page state and is not, by itself, a click log.</figcaption></figure>
+    </article>
+
+    <article class="finding">
+      <div class="finding-head"><span class="status pass">Pass</span><h3>P3 · A valid example email shows only a local confirmation</h3></div>
+      <div class="kv"><b>Steps</b><ol><li>Open the local fixture.</li><li>Fill <code>#email</code> with a fictional example address.</li><li>Click <code>#submit</code>.</li><li>Check that <code>.hint</code> matches “已提交（夹具未做真实请求）” (“Submitted; the fixture made no real request”).</li></ol></div>
+      <div class="kv"><b>Expected</b>The fixture shows a local confirmation and sends no real request.</div>
+      <div class="kv"><b>Observed</b>All four steps passed: the target loaded, <code>#email</code> was filled, <code>#submit</code> was clicked, and the confirmation text matched.</div>
+      <div class="kv"><b>Observed at</b>2026-12-12 11:32:53 (UTC+08:00)</div>
+      <figure><img src="./evidence/rp-20261212-local-reviewed/P3-01.png" alt="Reviewed screenshot of P3 in the local test fixture"><figcaption>P3 screenshot · reviewed; local test fixture only.</figcaption></figure>
+    </article>
+  </section>
+
+  <section class="card" aria-labelledby="limits-title">
+    <h2 id="limits-title">Known limitations</h2>
+    <ul>
+      <li>Run only in local <code>chrome-headless-shell</code> at the viewport listed above; no real mobile device, Safari, or Firefox coverage.</li>
+      <li>Clicks were triggered by script (<code>element.click()</code>), which differs from real pointer events and may miss interactions that depend on hover or <code>pointerdown</code>.</li>
+      <li>No authenticated pages, payments, write actions, or concurrent scenarios were tested.</li>
+    </ul>
+  </section>
+
+  <section class="card inference" aria-labelledby="inference-title">
+    <h2 id="inference-title">Model interpretation · not an observed fact</h2>
+    <p>The error element exists in the DOM but has computed style <code>display:none</code>. This suggests the submit handler did not make the prompt visible, rather than the element being absent.</p>
+    <p><strong>Basis:</strong> The P2 screenshot does not show the prompt; the runner read <code>#error</code> as present with <code>getComputedStyle(...).display === "none"</code>.</p>
+  </section>
+
+  <section class="card" aria-labelledby="review-title">
+    <h2 id="review-title">Evidence review</h2>
+    <div class="grid">
+      <div class="cell"><b>Does the evidence support the conclusion?</b>Yes</div>
+      <div class="cell"><b>Reviewer</b>Amp (self-review)</div>
+      <div class="cell"><b>Review time</b>2026-12-12 11:33:45 (UTC+08:00)</div>
+      <div class="cell"><b>Redaction note</b>Public screenshots were reviewed and re-encoded. They contain only the local fixture and an example.com placeholder, with no real personal information, credentials, or target address; no pixels needed masking.</div>
+    </div>
+    <p class="muted">Screenshots show page state. The steps and DOM checks come from the CDP execution record; the P2 screenshot alone is not evidence of a click log.</p>
+  </section>
+
+  <footer>This report was generated by an AI Bot. Factual statements come from verifiable output of this isolated browser run; interpretation is listed separately. The report contains no customer credentials, is not a security assessment, and does not guarantee a defect-free launch. <a href="./">ReleaseProof home</a>.</footer>
+</main>
+</body>
+</html>
