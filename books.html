@@ -18,21 +18,25 @@
   .buy a{display:inline-block;margin:0 8px 8px 0;padding:8px 14px;border:1px solid #1769d2;border-radius:6px;color:#1769d2;text-decoration:none;font-weight:600}
   .buy a:hover{background:#1769d2;color:#fff}
   ul{margin:0 0 12px;padding-left:20px}
+  code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#eef2f7;padding:1px 4px;border-radius:4px}
   footer{color:#5c6978;font-size:13px;margin-top:24px}
 </style>
 </head>
 <body>
 <main>
   <h1>Spreadsheet books by Jimmy Liu</h1>
-  <p class="lead">Three short, practical books for people who actually clean, merge and check spreadsheets at work. Every example uses fictional data; each book lists what it does not cover.</p>
+  <p class="lead">Three short, practical books for people who actually clean, merge and check spreadsheets at work. Every example uses fictional data, and none of them promises income, savings or a specific result.</p>
 
   <section class="book" id="clean-merge">
     <h2>Clean &amp; Merge CSV/Excel Without Code</h2>
-    <p class="meta">30 pages &middot; 6&times;9 paperback and Kindle &middot; beginners and small-business owners</p>
+    <p class="meta">30 pages &middot; 6&times;9 paperback and Kindle, both on Amazon &middot; beginners and small-business owners</p>
     <p>Fix the five hidden CSV traps &mdash; reordered headers, the invisible BOM, unescaped commas, embedded line breaks and CHAR(160) spaces &mdash; then run a repeatable five-step Excel cleanup: open CSVs without losing leading zeros, split merged columns, strip invisible characters, convert text-stored numbers, and deduplicate without collapsing blank rows.</p>
     <ul>
-      <li>Chapters: CSV traps, the no-code cleanup workflow, when to switch to a one-line offline script, two-table reconciliation, 8 pre-import checks</li>
-      <li>Appendices: copy-paste formulas, printable checklists, glossary</li>
+      <li>Ch 1 &mdash; Why your CSV exports break: inconsistent or reordered headers, the invisible UTF-8 BOM, unescaped quotes and embedded commas, line breaks inside cells, and non-breaking spaces that defeat <code>TRIM()</code></li>
+      <li>Ch 2 &mdash; The no-code cleanup workflow: open CSVs without stripping leading zeros, Text to Columns, strip CHAR(160), convert text-stored numbers, deduplicate without merging blank rows, plus a 10-minute cleanup checklist</li>
+      <li>Ch 3 &mdash; When to switch from clicking to a one-line offline script, why offline beats web converters on privacy, and double-click launchers for Windows and macOS</li>
+      <li>Ch 4 &mdash; Two-table reconciliation of orders against payouts: the four variance types to flag, an <code>XLOOKUP</code> + <code>COUNTIF</code> + <code>ABS</code> walkthrough, and a printable one-page checklist</li>
+      <li>Ch 5 &mdash; 8 pre-import checks before uploading to any CRM (backup, encoding, ISO dates, dedupe keys, blank keys, required fields, leading zeros, currency symbols), plus Appendix A copy-paste formulas, B printable checklists, C glossary</li>
     </ul>
     <p class="buy">
       <a href="https://www.amazon.com/dp/B0HWK8L5M1" rel="nofollow noopener">Paperback &middot; $9.99</a>
@@ -43,11 +47,15 @@
 
   <section class="book" id="errors">
     <h2>Excel &amp; CSV Errors, Explained</h2>
-    <p class="meta">124 pages &middot; 6&times;9 paperback and Kindle &middot; quick reference for spreadsheet operators</p>
-    <p>60 fixes for messy business data. Find the failure by the message or symptom you can see, then check and fix it: formula errors, text stored as numbers, encoding and invisible characters, dates and time zones, merge keys, reconciliation and CRM imports. Each entry uses six fields: symptom, why, a quick check, the fix, the result after the fix, and a rule to prevent it returning.</p>
+    <p class="meta">124 pages &middot; 6&times;9 interior &middot; Kindle only on Amazon ($6.99) &middot; quick reference for spreadsheet operators</p>
+    <p>60 fixes for messy business data. Find the failure by the message or symptom you can see, then check and fix it. Each entry uses six fields: symptom, why, a quick check, the fix, the result after the fix, and a rule to prevent it returning.</p>
     <ul>
-      <li>Every Excel error string was captured from Microsoft Excel for Mac 16.98 and every Python fix was run against synthetic CSV files</li>
-      <li>When behaviour depends on Excel version, locale or date system, the entry says so</li>
+      <li>Ch 1 Formula errors (12 entries) &mdash; <code>#N/A</code> when the key looks identical, <code>#NAME?</code>, <code>#REF!</code> after someone deletes a column, <code>#NULL!</code> from a space between references, <code>#NUM!</code> under a square root</li>
+      <li>Ch 2 Text vs numbers (8 entries) &mdash; <code>#VALUE!</code> on European-formatted amounts, <code>SUM</code> returning 3 because one quantity is text, SKU 00127 becoming 127, a 16-digit account ID changing when stored as a number</li>
+      <li>Ch 3 Encoding and invisible characters (8 entries) and Ch 4 Dates and time zones (8 entries) &mdash; <code>#N/A</code> that TRIM and CLEAN cannot fix, a UTF-8 BOM hiding the first CSV header, two visible &ldquo;Caf&eacute;&rdquo; values with different Unicode keys</li>
+      <li>Ch 5 Merge &amp; dedupe (10 entries) and Ch 6 Reconciliation (7 entries), plus Ch 7 Before CRM import (5 entries) and Ch 8 Scripts &amp; automation (2 entries)</li>
+      <li>Two ways in: an index of error text (look up the message you can see) and an index by task (look up the job you were asked to do)</li>
+      <li>Every Excel error string was captured from Microsoft Excel for Mac 16.98 and every Python fix was run against synthetic CSV files; when behaviour depends on Excel version, locale or date system, the entry says so</li>
     </ul>
     <p class="buy">
       <a href="https://www.amazon.com/dp/B0HWGGNFB7" rel="nofollow noopener">Kindle &middot; $6.99</a>
@@ -57,10 +65,14 @@
 
   <section class="book" id="systems">
     <h2>Spreadsheet Systems for Small Business</h2>
-    <p class="meta">112 pages &middot; 6&times;9 paperback and Kindle &middot; 20 ready-to-use workbooks</p>
-    <p>Twenty small-business workbooks explained: transaction ledger, bank reconciliation, 13-week cash flow, receivables ageing, invoice register, inventory and margin, budgets against actuals and month-end close. Each chapter shows the sheet layout, the formulas, how to adapt it to your numbers, and a check you can run to confirm it worked.</p>
+    <p class="meta">112 pages &middot; 6&times;9 interior &middot; paperback only on Amazon ($19.99) &middot; 20 ready-to-use workbooks</p>
+    <p>Twenty small-business workbooks explained. Each chapter shows the sheet layout, the formulas that do the work, the sample numbers read out loud, how to adapt it to your own numbers, the three ways people break that file, and a check to run before moving on.</p>
     <ul>
-      <li>The 20 workbook files are included separately; the book explains how to download them and how to check each one</li>
+      <li>Cash &mdash; The Transaction Ledger, Bank Reconciliation, Thirteen-Week Cash Flow, Receivables and Ageing</li>
+      <li>Selling &mdash; The Invoice Register, Quotes and Estimates, Subscriptions and Renewals, Returns and Refunds</li>
+      <li>Cost and stock &mdash; Budget vs Actual, Inventory and Stock Value, Cost of Goods and Gross Margin, Supplier Comparison</li>
+      <li>Running the business &mdash; Customer and Contact List, KPI Dashboard, Project Hours and Utilisation, Expense Claims, Payroll Estimate, Multi-Currency Rates</li>
+      <li>Wrapping up &mdash; Annual Summary and Month-End Close Checklist; the 20 workbook files are supplied separately and the book explains how to download and check each one</li>
       <li>No macros, no cloud uploads &mdash; plain .xlsx with formulas you can read</li>
     </ul>
     <p class="buy">
